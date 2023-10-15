@@ -64,7 +64,10 @@ Don't worry if you think you have to write a lot of code on your own, the librar
   ```
 
 ## Builtin Functions
-At the moment there is only one function that allows you to convert arguments as an array into typed data, handling parse errors and size length, this is already included without any required feature
+At the moment there is only one function that allows you to convert arguments as an array into typed data, handling parse errors and size length
+
+> [!NOTE]
+> Available with the feature `default` or `typed_args`
 
 ```rs
 to_typed_args<T: FromArgs>(args: &[String]) -> Result<T, FunctionError>
