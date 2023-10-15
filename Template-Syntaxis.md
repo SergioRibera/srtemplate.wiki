@@ -30,3 +30,30 @@ As mentioned above, it is possible to nest functions recursively, achieving beha
 ```
 {{ function(trim(arg1, arg2, arg3), add_u8(one, mul_u8(two, three))) }}
 ```
+
+## Builtin Functions
+The library also provides default functions for certain basic operations, from mathematics to text handling, which are only available by activating certain features
+
+### Math Functions
+Available with the feature `default` or `math`
+
+Available types: `u8, u16, u32, u64, u128, i8, i16, i32, i64, i128, f32, f64`
+
+- addition: `add_<type>`
+- subtraction: `sub_<type>`
+- multiplication: `mul_<type>`
+- division: `div_<type>`
+
+These functions are declared as follows
+
+```rs
+fn <operation>_<type>(args: &[String]) -> FuncResult
+
+// Example
+fn add_i128(args: &[String]) -> FuncResult
+```
+
+And they are used as follows
+```
+Hi, {{ add_i32(one, two) }}
+```
