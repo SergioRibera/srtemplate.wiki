@@ -57,3 +57,32 @@ And they are used as follows
 ```
 Hi, {{ add_i32(one, two) }}
 ```
+
+### Text Functions
+Available with the feature `default` or `text`
+
+- Text to Case
+  - toLower: requires at least one argument up to n arguments
+    ```rs
+      toLower(args: &[String]) -> FuncResult
+    ```
+    usage:
+    ```
+      {{ toLower(a, b, c) }}
+    ```
+  - toUpper: requires at least one argument up to n arguments
+    ```rs
+      toUpper(args: &[String]) -> FuncResult
+    ```
+    usage:
+    ```
+      {{ toUpper(a, b, c) }}
+    ```
+  - trim: requires at least one argument up to n arguments
+    ```rs
+      trim(args: &[String]) -> FuncResult
+    ```
+    usage:
+    ```
+      {{ trim(a, b, c) }}
+    ```
