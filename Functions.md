@@ -63,29 +63,19 @@ Don't worry if you think you have to write a lot of code on your own, the librar
   }
   ```
 
-## Builtin Functions for template
-The library also provides default functions for certain basic operations, from mathematics to text handling, which are only available by activating certain features
-
-### Math Functions
-Available with the feature `default` or `math`
-
-Available types: `u8, u16, u32, u64, u128, i8, i16, i32, i64, i128, f32, f64`
-
-- addition: `add_<type>`
-- subtraction: `sub_<type>`
-- multiplication: `mul_<type>`
-- division: `div_<type>`
-
-These functions are declared as follows
+## Builtin Functions
+At the moment there is only one function that allows you to convert arguments as an array into typed data, handling parse errors and size length, this is already included without any required feature
 
 ```rs
-fn <operation>_<type>(args: &[String]) -> FuncResult
-
-// Example
-fn add_i128(args: &[String]) -> FuncResult
+to_typed_args<T: FromArgs>(args: &[String]) -> Result<T, FunctionError>
 ```
 
 And they are used as follows
-```
-Hi, {{ add_i32(one, two) }}
+```rs
+  // usage
+  fn custom_function(args: &[String]) -> FuncResult {
+    let (_a, _b) = to_typed_args::<(String, u8)>(args)?; // If it does not, it will automatically throw an error
+
+    Ok(String::from("Test"))
+  }
 ```
