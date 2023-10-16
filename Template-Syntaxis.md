@@ -11,10 +11,8 @@ Not supported
 
 or
 
-{}
+variable }}
 ```
-> [!WARNING]
-> This template system does not currently support text containing `{ }` without being part of the variable rendering
 
 ## Function Syntax
 On the functions side, at the moment they only support working with declared variables, the advantage they have is that they can be included recursively
